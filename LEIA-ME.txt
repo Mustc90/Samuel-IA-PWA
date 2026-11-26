@@ -1,0 +1,20 @@
+# Samuel IA — PWA
+
+## Conteúdo
+- `index.html`: aplicativo.
+- `manifest.webmanifest`: configuração de instalação.
+- `sw.js`: cache offline.
+- `icons/`: ícones do aplicativo.
+
+## Como testar
+Abra `index.html` no navegador para uma prévia. Para instalar como PWA, publique a pasta em uma hospedagem HTTPS (por exemplo, GitHub Pages ou Netlify). Service workers e instalação PWA exigem HTTPS ou localhost.
+
+## Instalar
+- Android (Chrome): abra a URL HTTPS publicada, menu ⋮ > Instalar app / Adicionar à tela inicial.
+- iPhone (Safari): abra a URL HTTPS publicada, Compartilhar > Adicionar à Tela de Início.
+
+## Dados e privacidade
+Os dados são armazenados localmente no navegador usando localStorage. Não há conta, servidor, sincronização nem integração automática com IA. Use Configurações > Exportar backup regularmente. O botão de IA prepara uma pergunta com os dados escolhidos e abre o ChatGPT; revise o conteúdo antes de enviar.
+
+## Próxima etapa
+Para uso em vários dispositivos, será necessário adicionar autenticação e banco de dados remoto, além de hospedagem HTTPS.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554"><meta name="description" content="Samuel IA — seu assistente pessoal">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Samuel IA</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#1d4ed8;--navy:#172554;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+header{background:var(--navy);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#cbd5e1;font-size:13px}
+main{max-width:760px;margin:auto;padding:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 15px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px}.stat b{display:block;font-size:20px;margin-top:4px}.muted{color:var(--muted);font-size:12px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.tabs button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:3px}.tabs button.active{color:var(--blue);font-weight:700}.tabs span{font-size:19px}
+h2{font-size:19px;margin:6px 0 12px}h3{font-size:15px;margin:0 0 10px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink);font:inherit;margin:4px 0 9px}textarea{min-height:100px;resize:vertical}button.primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:650}button.ghost{background:#eff6ff;color:var(--blue);border:0;border-radius:9px;padding:8px 10px}button.danger{background:#fef2f2;color:var(--red);border:0;border-radius:8px;padding:7px 9px}.full{width:100%}.check{width:19px;height:19px;accent-color:var(--blue)}.done{text-decoration:line-through;color:var(--muted)}.pill{display:inline-block;border-radius:99px;background:#eff6ff;color:#1d4ed8;padding:4px 8px;font-size:11px}.progress{height:8px;border-radius:9px;background:#e2e8f0;overflow:hidden}.progress div{height:100%;background:var(--green)}.empty{color:var(--muted);font-size:13px;padding:12px 0}.positive{color:var(--green)}.negative{color:var(--red)}.hidden{display:none}.tip{background:#eff6ff;border:1px solid #dbeafe;padding:13px;border-radius:12px;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><h1>Samuel IA</h1><p>Seu assistente pessoal · Versão 3.0</p></header>
+<main>
+<section id="dashboard">
+<div class="stats">
+ <div class="stat"><span class="muted">Tarefas feitas</span><b id="statTasks">0/0</b></div>
+ <div class="stat"><span class="muted">Hábitos hoje</span><b id="statHabits">0/5</b></div>
+ <div class="stat"><span class="muted">Saldo lançado</span><b id="statBalance">R$ 0</b></div>
+</div>
+<div class="card"><h2>Visão geral</h2><div class="row between"><span class="muted">Progresso das tarefas</span><b id="progressLabel">0%</b></div><div class="progress"><div id="progressBar" style="width:0%"></div></div><h3 style="margin-top:17px">Próximas tarefas</h3><div id="dashTasks"></div><div class="tip" style="margin-top:12px">Um passo de cada vez. Priorize o que realmente importa hoje.</div></div>
+</section>
+<section id="tasks" class="hidden"><div class="card"><h2>Minhas tarefas</h2><input id="taskName" placeholder="O que você precisa fazer?"><select id="taskArea"><option>Pessoal</option><option>Família</option><option>Desenvolvimento</option><option>Saúde</option><option>Financeiro</option></select><button class="primary full" id="addTask">Adicionar tarefa</button><div id="taskList"></div></div></section>
+<section id="calendar" class="hidden"><div class="card"><h2>Agenda</h2><input id="eventName" placeholder="Descrição do compromisso"><input id="eventDate" type="date"><button class="primary full" id="addEvent">Adicionar compromisso</button><div id="eventList"></div></div></section>
+<section id="money" class="hidden"><div class="card"><h2>Controle financeiro</h2><div class="stats"><div class="stat"><span class="muted">Receitas</span><b id="incomeTotal">R$ 0</b></div><div class="stat"><span class="muted">Despesas</span><b id="expenseTotal">R$ 0</b></div><div class="stat"><span class="muted">Saldo</span><b id="balanceTotal">R$ 0</b></div></div><input id="txDesc" placeholder="Descrição"><input id="txAmount" type="number" min="0" step=".01" placeholder="Valor em R$"><select id="txType"><option>Despesa</option><option>Receita</option></select><select id="txCategory"><option>Casa</option><option>Alimentação</option><option>Transporte</option><option>Família</option><option>Educação</option><option>Saúde</option><option>Lazer</option><option>Investimentos</option><option>Outros</option></select><button class="primary full" id="addTx">Registrar lançamento</button><h3 style="margin-top:16px">Histórico</h3><div id="txList"></div></div></section>
+<section id="habits" class="hidden"><div class="card"><h2>Hábitos diários</h2><p class="muted">Marque quando concluir. A lista reinicia automaticamente em um novo dia.</p><div id="habitList"></div><div class="progress"><div id="habitProgress" style="width:0%"></div></div></div></section>
+<section id="purpose" class="hidden"><div class="card"><h2>Meu propósito</h2><p class="muted">Uma direção para orientar suas decisões.</p><textarea id="purposeText" placeholder="Escreva seu propósito..."></textarea><button class="primary full" id="savePurpose">Salvar propósito</button><h3 style="margin-top:18px">Reflexão do dia</h3><textarea id="reflection" placeholder="O que fiz hoje que contribuiu para meus valores?"></textarea><button class="ghost full" id="saveReflection">Salvar reflexão</button><p class="muted" id="reflectionSaved"></p></div></section>
+<section id="assistant" class="hidden"><div class="card"><h2>Inteligência pessoal</h2><p class="muted">Resumo dos seus registros para refletir e planejar.</p><div id="analysisSummary" class="tip"></div><h3 style="margin-top:16px">Pergunte ao assistente</h3><textarea id="question" placeholder="Ex.: Como posso organizar melhor minha semana?"></textarea><button class="primary full" id="askAI">Preparar análise para o ChatGPT</button><p class="muted">Este botão abre uma conversa com o resumo dos seus dados. Não existe conexão automática com uma API nesta versão.</p></div></section>
+<section id="settings" class="hidden"><div class="card"><h2>Dados e configurações</h2><p class="muted">Os dados ficam armazenados neste dispositivo e navegador.</p><button class="ghost full" id="exportData">Exportar backup (JSON)</button><label class="muted" for="importFile">Restaurar backup</label><input id="importFile" type="file" accept="application/json"><button class="ghost full" id="installBtn" style="display:none">Instalar aplicativo</button><button class="danger full" id="clearData" style="margin-top:12px">Apagar todos os dados</button><p class="muted">Faça backups regularmente. Limpar os dados do navegador pode apagar seus registros.</p></div></section>
+</main>
+<nav class="tabs">
+<button data-page="dashboard" class="active"><span>⌂</span>Início</button><button data-page="tasks"><span>✓</span>Tarefas</button><button data-page="calendar"><span>▦</span>Agenda</button><button data-page="money"><span>R$</span>Finanças</button><button data-page="habits"><span>♡</span>Hábitos</button><button data-page="assistant"><span>✧</span>IA</button><button data-page="settings"><span>⚙</span>Mais</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+const defaultHabits=["Leitura bíblica","Estudo ou leitura","Atividade física","Tempo de qualidade com a família","Planejar o dia seguinte"];
+let data={tasks:[],events:[],transactions:[],habits:{date:today(),done:[]},purpose:"Ser um marido presente, um pai participativo e desenvolver uma vida equilibrada, com fé, conhecimento e responsabilidade.",reflections:{}};
+function load(){try{const saved=JSON.parse(localStorage.getItem("samuelIA"));if(saved)data={...data,...saved}}catch(e){} if(data.habits.date!==today())data.habits={date:today(),done:[]};}
+function save(){localStorage.setItem("samuelIA",JSON.stringify(data));render();}
+const brl=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function delButton(type,i){return `<button class="danger" data-del="${type}" data-i="${i}">Excluir</button>`}
+function render(){
+ const done=data.tasks.filter(t=>t.done).length,pct=data.tasks.length?Math.round(done/data.tasks.length*100):0;
+ $("statTasks").textContent=`${done}/${data.tasks.length}`;$("progressLabel").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+ $("dashTasks").innerHTML=data.tasks.filter(t=>!t.done).slice(0,5).map(t=>`<div class="item row"><span class="grow">${esc(t.name)} <span class="pill">${esc(t.area)}</span></span></div>`).join("")||'<p class="empty">Nenhuma tarefa pendente.</p>';
+ $("taskList").innerHTML=data.tasks.map((t,i)=>`<div class="item row"><input class="check" type="checkbox" data-task="${i}" ${t.done?"checked":""}><span class="grow ${t.done?"done":""}">${esc(t.name)}<div class="muted">${esc(t.area)}</div></span>${delButton("task",i)}</div>`).join("")||'<p class="empty">Nenhuma tarefa cadastrada.</p>';
+ $("eventList").innerHTML=data.events.map((e,i)=>`<div class="item row"><span class="grow"><b>${esc(e.name)}</b><div class="muted">${e.date}</div></span>${delButton("event",i)}</div>`).join("")||'<p class="empty">Nenhum compromisso cadastrado.</p>';
+ let inc=data.transactions.filter(t=>t.type==="Receita").reduce((a,t)=>a+t.amount,0),exp=data.transactions.filter(t=>t.type==="Despesa").reduce((a,t)=>a+t.amount,0);
+ $("incomeTotal").textContent=brl(inc);$("expenseTotal").textContent=brl(exp);$("balanceTotal").textContent=brl(inc-exp);$("statBalance").textContent=brl(inc-exp);
+ $("txList").innerHTML=data.transactions.map((t,i)=>`<div class="item row"><span class="grow"><b>${esc(t.desc)}</b><div class="muted">${esc(t.category)} · ${t.type}</div></span><b class="${t.type==="Receita"?"positive":"negative"}">${t.type==="Receita"?"+":"−"}${brl(t.amount)}</b>${delButton("tx",i)}</div>`).join("")||'<p class="empty">Nenhum lançamento.</p>';
+ $("habitList").innerHTML=defaultHabits.map((h,i)=>`<div class="item row"><input class="check" type="checkbox" data-habit="${i}" ${data.habits.done.includes(i)?"checked":""}><span class="grow">${h}</span></div>`).join("");
+ const hc=data.habits.done.length;$("statHabits").textContent=hc+"/5";$("habitProgress").style.width=(hc/5*100)+"%";
+ $("purposeText").value=data.purpose||"";$("reflection").value=data.reflections[today()]||"";
+ $("analysisSummary").innerHTML=`<b>Resumo atual</b><br>Tarefas concluídas: ${done}/${data.tasks.length}<br>Hábitos realizados hoje: ${hc}/5<br>Compromissos cadastrados: ${data.events.length}<br>Receitas: ${brl(inc)} · Despesas: ${brl(exp)} · Saldo: ${brl(inc-exp)}`;
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));}));
+$("addTask").onclick=()=>{let n=$("taskName").value.trim();if(!n)return;data.tasks.push({name:n,area:$("taskArea").value,done:false});$("taskName").value="";save();};
+$("addEvent").onclick=()=>{let n=$("eventName").value.trim(),d=$("eventDate").value;if(!n||!d)return;data.events.push({name:n,date:d});data.events.sort((a,b)=>a.date.localeCompare(b.date));$("eventName").value="";save();};
+$("addTx").onclick=()=>{let desc=$("txDesc").value.trim(),amount=Number($("txAmount").value);if(!desc||!(amount>0))return;data.transactions.push({desc,amount,type:$("txType").value,category:$("txCategory").value});$("txDesc").value="";$("txAmount").value="";save();};
+document.addEventListener("change",e=>{if(e.target.dataset.task!==undefined){data.tasks[+e.target.dataset.task].done=e.target.checked;save()}if(e.target.dataset.habit!==undefined){let i=+e.target.dataset.habit;data.habits.done=e.target.checked?[...new Set([...data.habits.done,i])]:data.habits.done.filter(x=>x!==i);save()}});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-del]");if(!b)return;let i=+b.dataset.i;if(b.dataset.del==="task")data.tasks.splice(i,1);if(b.dataset.del==="event")data.events.splice(i,1);if(b.dataset.del==="tx")data.transactions.splice(i,1);save();});
+$("savePurpose").onclick=()=>{data.purpose=$("purposeText").value;save();alert("Propósito salvo.")};
+$("saveReflection").onclick=()=>{data.reflections[today()]=$("reflection").value;save();$("reflectionSaved").textContent="Reflexão salva neste dispositivo."};
+$("askAI").onclick=()=>{let summary={tasks:data.tasks,habits:data.habits,events:data.events,transactions:data.transactions,purpose:data.purpose,question:$("question").value};let prompt="Atue como meu assistente pessoal. Analise estes dados e responda à minha pergunta com sugestões práticas e realistas:\n"+JSON.stringify(summary,null,2);window.open("https://chatgpt.com/?q="+encodeURIComponent(prompt),"_blank");};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="samuel-ia-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||!Array.isArray(x.tasks)||!Array.isArray(x.transactions))throw Error();data={...data,...x};save();alert("Backup restaurado.")}catch(err){alert("Arquivo de backup inválido.")}};
+$("clearData").onclick=()=>{if(confirm("Tem certeza? Todos os dados locais serão apagados.")){localStorage.removeItem("samuelIA");data={tasks:[],events:[],transactions:[],habits:{date:today(),done:[]},purpose:"",reflections:{}};save()}};
+let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").style.display="block"});$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();deferred=null}};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+load();render();$("eventDate").value=today();
+</script>
+</body></html>
